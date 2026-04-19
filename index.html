@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>شركة المصدر الأصلي لصناعة المواد الغذائية</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            overflow-x: hidden;
+            color: #1e293b;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Glassmorphism Effect */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* Animations */
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Bottom Nav */
+        .mobile-nav {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-nav {
+                display: flex;
+            }
+            .desktop-nav-links {
+                display: none;
+            }
+            .page-section {
+                padding-bottom: 100px; /* Space for bottom nav */
+            }
+        }
+
+        /* Active State for Buttons */
+        .nav-btn.active {
+            color: #059669; /* emerald-600 */
+        }
+        
+        .nav-btn.active .dot {
+            display: block;
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .blob {
+            animation: float 10s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-20px, 20px); }
+        }
+    </style>
+</head>
+<body class="min-h-screen relative">
+
+    <!-- Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <div class="blob absolute top-[-10%] right-[-10%] w-72 h-72 md:w-[600px] md:h-[600px] rounded-full bg-emerald-100/40 blur-[80px] md:blur-[120px]"></div>
+        <div class="blob absolute bottom-[-10%] left-[-10%] w-72 h-72 md:w-[600px] md:h-[600px] rounded-full bg-blue-100/40 blur-[80px] md:blur-[120px]" style="animation-delay: -2s;"></div>
+    </div>
+
+    <!-- Top Navigation (Logo only on Mobile, Links on Desktop) -->
+    <nav class="sticky top-0 z-40 px-4 md:px-6 py-4">
+        <div class="max-w-6xl mx-auto glass-panel rounded-full px-5 py-3 flex justify-between items-center shadow-lg shadow-black/5">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="navigate('home')">
+                <div class="w-9 h-9 md:w-10 md:h-10 rounded-full bg-emerald-600 flex items-center justify-center text-white font-bold shadow-lg shadow-emerald-600/30">أ</div>
+                <span class="font-bold text-lg md:text-xl tracking-tight">المصدر الأصلي</span>
+            </div>
+            
+            <div class="desktop-nav-links flex items-center gap-8 font-semibold text-slate-600">
+                <button onclick="navigate('home')" class="nav-btn transition-colors hover:text-emerald-600" data-target="home">الرئيسية</button>
+                <button onclick="navigate('products')" class="nav-btn transition-colors hover:text-emerald-600" data-target="products">المنتجات</button>
+                <button onclick="navigate('contact')" class="nav-btn transition-colors hover:text-emerald-600" data-target="contact">تواصل معنا</button>
+            </div>
+
+            <button onclick="navigate('contact')" class="bg-slate-900 text-white px-5 py-2 rounded-full text-sm font-bold hover:bg-emerald-600 transition-all">
+                طلب تسعيرة
+            </button>
+        </div>
+    </nav>
+
+    <!-- Bottom Navigation (Mobile Only - Three Points/Icons) -->
+    <nav class="mobile-nav fixed bottom-6 left-6 right-6 z-50 glass-panel rounded-3xl px-2 py-3 flex justify-around items-center shadow-2xl border border-white/50">
+        <button onclick="navigate('home')" class="nav-btn flex flex-col items-center gap-1 text-slate-400 relative" data-target="home">
+            <i class="ph ph-house text-2xl"></i>
+            <span class="text-[10px] font-bold">الرئيسية</span>
+            <span class="dot hidden absolute -bottom-1 w-1 h-1 bg-emerald-600 rounded-full"></span>
+        </button>
+        <button onclick="navigate('products')" class="nav-btn flex flex-col items-center gap-1 text-slate-400 relative" data-target="products">
+            <i class="ph ph-package text-2xl"></i>
+            <span class="text-[10px] font-bold">المنتجات</span>
+            <span class="dot hidden absolute -bottom-1 w-1 h-1 bg-emerald-600 rounded-full"></span>
+        </button>
+        <button onclick="navigate('contact')" class="nav-btn flex flex-col items-center gap-1 text-slate-400 relative" data-target="contact">
+            <i class="ph ph-chat-centered-text text-2xl"></i>
+            <span class="text-[10px] font-bold">تواصل</span>
+            <span class="dot hidden absolute -bottom-1 w-1 h-1 bg-emerald-600 rounded-full"></span>
+        </button>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 md:px-6 py-6 md:py-12">
+        
+        <!-- ================= PAGE 1: Home ================= -->
+        <section id="home" class="page-section">
+            <div class="flex flex-col items-center text-center animate-fade-in-up">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold text-[10px] md:text-xs mb-6 border border-emerald-100">
+                    <i class="ph-fill ph-check-circle"></i>
+                    <span>ثقة وجودة ليبية منذ 2022</span>
+                </div>
+                <h1 class="text-4xl md:text-7xl font-black text-slate-900 leading-tight mb-6">
+                    موطن الجودة <br class="hidden md:block">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-500">لصناعة الغذاء</span>
+                </h1>
+                <p class="text-slate-600 text-sm md:text-xl max-w-2xl leading-relaxed mb-10">
+                    من قلب مدينة الزاوية، نعتني بأدق تفاصيل التعبئة والتغليف لنصل لبيوتكم بمنتجات "الفاخر" التي تليق بثقتكم.
+                </p>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 w-full max-w-4xl">
+                    <div class="glass-panel p-4 rounded-2xl flex flex-col items-center">
+                        <span class="text-emerald-600 font-black text-lg">32332</span>
+                        <span class="text-slate-400 text-[10px] font-bold">الترخيص</span>
+                    </div>
+                    <div class="glass-panel p-4 rounded-2xl flex flex-col items-center">
+                        <span class="text-emerald-600 font-black text-lg">2099</span>
+                        <span class="text-slate-400 text-[10px] font-bold">الغرفة التجارية</span>
+                    </div>
+                    <div class="glass-panel p-4 rounded-2xl flex flex-col items-center">
+                        <span class="text-emerald-600 font-black text-sm md:text-lg">0503020252</span>
+                        <span class="text-slate-400 text-[10px] font-bold">السجل التجاري</span>
+                    </div>
+                    <div class="glass-panel p-4 rounded-2xl flex flex-col items-center">
+                        <span class="text-emerald-600 font-black text-lg">4167</span>
+                        <span class="text-slate-400 text-[10px] font-bold">السجل الصناعي</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 2: Products ================= -->
+        <section id="products" class="page-section">
+            <div class="text-center mb-10 animate-fade-in-up">
+                <h2 class="text-3xl md:text-5xl font-black mb-3 text-slate-900">منتجات <span class="text-emerald-600">الفاخر</span></h2>
+                <p class="text-slate-500 text-sm md:text-lg">نقاء ملموس وطعم لا يُنسى في كل وجبة</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                <!-- Product 1 -->
+                <div class="glass-panel rounded-[2rem] overflow-hidden group animate-fade-in-up shadow-sm">
+                    <div class="h-56 md:h-64 bg-slate-200 overflow-hidden relative">
+                        <!-- Smart Image Loader -->
+                        <img src="1U8A0766.jpg.jpg" 
+                             onerror="this.src='https://images.unsplash.com/photo-1586201375761-83865001e31c?w=800'" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="أرز وسكر">
+                        <div class="absolute top-4 left-4 bg-white/90 px-3 py-1 rounded-full text-[10px] font-bold text-emerald-700">الأكثر طلباً</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-slate-900 mb-2">الأرز والسكر الفاخر</h3>
+                        <p class="text-slate-500 text-xs leading-relaxed">تعبئة آلية متطورة تضمن لك وصول المنتج بنقاء 100% وبأعلى معايير الجودة العالمية.</p>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="glass-panel rounded-[2rem] overflow-hidden group animate-fade-in-up delay-100 shadow-sm">
+                    <div class="h-56 md:h-64 bg-slate-200 overflow-hidden relative">
+                        <img src="1U8A0765.jpg.jpg" 
+                             onerror="this.src='https://images.unsplash.com/photo-1612801458882-62283a0058b8?w=800'" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="مكرونة">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-slate-900 mb-2">المكرونة الأصيلة</h3>
+                        <p class="text-slate-500 text-xs leading-relaxed">قوام ذهبي مثالي وتجربة تذوق فريدة تناسب مائدتكم اليومية وعزوماتكم الراقية.</p>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="glass-panel rounded-[2rem] overflow-hidden group animate-fade-in-up delay-200 shadow-sm">
+                    <div class="h-56 md:h-64 bg-slate-200 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1515543904379-3d757afa72e3?w=800" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="بقوليات">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-slate-900 mb-2">البقوليات المنتقاة</h3>
+                        <p class="text-slate-500 text-xs leading-relaxed">يتم فرز كل حبة بدقة فائقة لضمان القيمة الغذائية العالية والمذاق الذي يليق بمطبخكم.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 3: Contact ================= -->
+        <section id="contact" class="page-section">
+            <div class="animate-fade-in-up max-w-4xl mx-auto">
+                <div class="glass-panel rounded-[2.5rem] overflow-hidden flex flex-col md:row-reverse md:flex-row shadow-2xl">
+                    <div class="md:w-1/2 bg-emerald-900 p-8 md:p-12 text-white">
+                        <h2 class="text-3xl font-black mb-6">تواصل معنا</h2>
+                        <div class="space-y-6">
+                            <a href="tel:0918932626" class="flex items-center gap-4 group">
+                                <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-2xl text-emerald-400 group-hover:bg-emerald-500 transition-colors">
+                                    <i class="ph ph-phone"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-emerald-200">رقم الهاتف</p>
+                                    <p class="font-bold" dir="ltr">091 893 2626</p>
+                                </div>
+                            </a>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-2xl text-emerald-400">
+                                    <i class="ph ph-map-pin"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-emerald-200">الموقع</p>
+                                    <p class="font-bold">الزاوية - طريق بئر الغنم</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-12 p-4 bg-emerald-800/50 rounded-2xl border border-emerald-700/50 text-[10px] leading-relaxed">
+                            <i class="ph ph-info mr-1"></i> موقع المصنع: بالقرب من مصنع الإلكترونات، الزاوية، ليبيا.
+                        </div>
+                    </div>
+
+                    <div class="md:w-1/2 p-8 md:p-12 bg-white/50">
+                        <h3 class="font-bold text-slate-900 mb-6">أرسل استفسارك</h3>
+                        <form class="space-y-4" onsubmit="event.preventDefault(); alert('شكراً لتواصلك. سيتم الرد عليك قريباً!');">
+                            <input type="text" placeholder="الاسم الكامل" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-emerald-500 focus:outline-none transition-all">
+                            <input type="text" placeholder="رقم الهاتف" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-emerald-500 focus:outline-none transition-all">
+                            <textarea rows="4" placeholder="كيف يمكننا مساعدتك؟" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-emerald-500 focus:outline-none transition-all resize-none"></textarea>
+                            <button type="submit" class="w-full bg-emerald-600 text-white font-black py-4 rounded-xl shadow-lg active:scale-95 transition-all">إرسال الرسالة</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-10 text-center text-slate-400 text-[10px] md:text-sm">
+        <p>© 2026 شركة المصدر الأصلي لصناعة المواد الغذائية. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <!-- Logic for Navigation -->
+    <script>
+        function navigate(pageId) {
+            // Hide all sections
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.style.display = 'none';
+            });
+            
+            // Show target section
+            const target = document.getElementById(pageId);
+            if(target) {
+                target.style.display = 'block';
+                // Trigger animation manually for better feel on mobile
+                target.classList.remove('animate-fade-in-up');
+                void target.offsetWidth; 
+                target.classList.add('animate-fade-in-up');
+            }
+            
+            // Update Navigation Buttons (Mobile & Desktop)
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-target') === pageId) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Smooth scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Init on home
+        document.addEventListener('DOMContentLoaded', () => navigate('home'));
+    </script>
+</body>
+</html>
